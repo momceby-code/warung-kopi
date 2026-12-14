@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Warung Kopi Idle</title>
+<meta name="claude:search" content="Game clicker/idle santai untuk HP tentang mengelola kafe: jual menu kopi dan roti, beli peralatan dan pegawai, kembangkan kafe, kejar combo dan ketukan kritis, selesaikan misi harian dan pesanan khusus, hias kafe, pantau pengunjung yang naik turun, hadapi hujan dan event, sambut artis dan YouTuber, baca ulasan, obrolan live dengan donasi, quest bintang 5, roda hadiah harian, update mingguan tiap Sabtu pagi, fitur berbayar demo, dan mode offline terbatas. Ketuk cangkir untuk dapat rupiah, beli upgrade otomatis, naikkan level cangkir, selesaikan misi, ambil hadiah harian, layani pelanggan VIP, dan buka franchise untuk bonus permanen. Mirip Cookie Clicker bertema kopi, dengan slot iklan dan toko contoh.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#eaf2f1;--card:#fff;--ink:#10242f;--mute:#5a7280;--acc:#f5b82e;--accink:#2b1c00;--line:#cfdedd;--ok:#1d8a6a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c25;--card:#18303d;--ink:#eef3f4;--mute:#97b0bc;--line:#264657;--ok:#4cd4a6}}
+:root[data-theme="dark"]{--bg:#0f1c25;--card:#18303d;--ink:#eef3f4;--mute:#97b0bc;--line:#264657;--ok:#4cd4a6;color-scheme:dark}
+html,body{height:100%}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.35 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#app{height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+header{padding:10px 16px 4px;text-align:center}
+header b{display:block;font-size:38px;font-weight:800;line-height:1.1}
+header span{color:var(--mute);font-size:14px}
+#cafe{font-weight:700;font-size:15px;color:var(--mute)}
+input{width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;-webkit-user-select:text;user-select:text}
+#boost{color:var(--ok);font-weight:700;font-size:14px;min-height:20px}
+#panels{flex:1;overflow-y:auto;padding:0 14px 12px;-webkit-overflow-scrolling:touch}
+.panel{display:none}.panel.on{display:block}
+nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:6px 0;font:700 12px "Baloo 2",sans-serif;min-height:58px;cursor:pointer}
+nav button i{display:block;font-style:normal;font-size:22px}
+nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--acc)}
+.ad{border:1px dashed var(--line);color:var(--mute);text-align:center;padding:8px;border-radius:10px;font-size:13px;margin-top:4px}
+.tap{position:relative;display:flex;justify-content:center;align-items:center;height:min(50vh,320px)}
+#cup{position:relative;z-index:1;width:min(62vw,240px);aspect-ratio:1;border-radius:50%;border:0;background:var(--acc);color:var(--accink);font-size:clamp(70px,24vw,120px);line-height:1;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .05s,box-shadow .05s;touch-action:manipulation}
+#cup:active{transform:translateY(6px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pop{position:absolute;font-weight:800;font-size:20px;pointer-events:none;animation:up .7s forwards}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+#vip{position:fixed;z-index:15;border:0;border-radius:50%;width:68px;height:68px;font-size:34px;background:#ff6b8a;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:pl 1s infinite}
+#vip[hidden]{display:none}
+@keyframes pl{50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.pop,#vip{animation:none}.pop{opacity:0}}
+h2{font-size:18px;margin:16px 0 8px}
+.hint{text-align:center;color:var(--mute);font-size:14px}
+.scene{position:relative;border-radius:18px;overflow:hidden;margin-top:8px;background:linear-gradient(180deg,rgba(245,184,46,.28),rgba(245,184,46,.05));border:1px solid var(--line)}
+.steam{position:absolute;top:10%;left:50%;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(5px);animation:stm 2.2s infinite}
+.steam:nth-child(2){margin-left:-26px;animation-delay:.7s}.steam:nth-child(3){margin-left:22px;animation-delay:1.4s}
+@keyframes stm{from{transform:translateY(24px) scale(.6);opacity:.9}to{transform:translateY(-34px) scale(1.8);opacity:0}}
+.walk{position:absolute;left:0;right:0;bottom:4px;height:40px;pointer-events:none}
+.cust{position:absolute;left:0;font-size:26px;animation:wk 7s linear forwards}
+@keyframes wk{from{transform:translateX(-40px)}to{transform:translateX(560px)}}
+.pop.crit{font-size:28px;color:#ff5a5f}
+.eco .steam,.eco .cust{display:none}
+#wh{text-align:center}.wp{font-size:26px;line-height:1;position:relative;z-index:2;margin-bottom:-8px}
+#wheel{width:210px;height:210px;border-radius:50%;margin:0 auto;position:relative;border:4px solid var(--ink);background:conic-gradient(#f5b82e 0deg 45deg,#7fd1e8 45deg 90deg,#8fd694 90deg 135deg,#ff9fb5 135deg 180deg,#c9b6ff 180deg 225deg,#ffc978 225deg 270deg,#ff8a80 270deg 315deg,#ffd54a 315deg 360deg);transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+#wheel span{position:absolute;left:50%;top:50%;font-size:26px;margin:-15px 0 0 -15px}
+@media (prefers-reduced-motion:reduce){#wheel{transition:none}}
+nav button{position:relative}
+nav button.dot::after{content:"";position:absolute;top:8px;right:26%;width:10px;height:10px;border-radius:50%;background:#ff5a5f}
+@media (prefers-reduced-motion:reduce){.steam,.cust{animation:none}.cust{display:none}}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row>div{flex:1;min-width:0}.row small{color:var(--mute);display:block}
+.buy{background:var(--acc);color:var(--accink);border:0;border-radius:10px;padding:10px 12px;font:700 15px "Baloo 2",sans-serif;cursor:pointer;min-width:100px;min-height:44px}
+.buy:disabled{opacity:.45;cursor:not-allowed}
+.buy.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.chips{display:flex;gap:8px;margin:10px 0 0}
+.chip{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px;font:700 14px "Baloo 2",sans-serif;min-height:40px;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center;z-index:30}
+#toast.on{opacity:1}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+#ov.on{display:flex}
+.adbox{background:var(--card);border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center}
+.adfake{height:180px;border-radius:12px;background:var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);margin:12px 0}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div id="cafe"></div><b id="rp">Rp 0</b><span id="cps"></span><div id="boost"></div></header>
+<div id="panels">
+ <section class="panel on" id="p0">
+  <!-- SLOT BANNER: tempel kode AdSense/AdMob web di sini -->
+  <div id="tut" class="row" style="display:none"><div><b>Cara main ☕</b><small>Ketuk cangkir untuk jual kopi. Beli upgrade di tab Kelola supaya uang mengalir sendiri. Selesaikan misi dan pesanan untuk bonus.</small></div><button class="buy" id="tutok">Mengerti</button></div>
+  <div class="ad" id="banner">Ruang iklan banner</div>
+  <div id="order" class="ad" style="display:none;font-weight:700"></div><div class="scene" id="scn"><div id="clk" style="position:absolute;top:8px;right:12px;font-weight:700;font-size:13px"></div><div id="deco" style="position:absolute;top:6px;left:10px;font-size:22px;letter-spacing:4px"></div><div class="walk" id="walk"></div><div class="tap" id="tap"><i class="steam"></i><i class="steam"></i><i class="steam"></i><button id="cup" aria-label="Seduh kopi"></button></div></div>
+  <div class="hint" id="combo" style="font-weight:800;min-height:22px"></div>
+  <div style="margin:6px 0"><div class="hint" id="goalt"></div><div class="bar"><i id="goalb" style="width:0"></i></div></div>
+  <p class="hint">Ketuk cepat untuk combo dan peluang kritis. Pelanggan VIP kadang lewat, ketuk untuk bonus.</p>
+  <div id="live" style="margin-top:8px"></div><h2>Obrolan live</h2><div id="chat" style="max-height:190px;overflow-y:auto"></div><h2>Ulasan pelanggan</h2><div id="feed"></div>
+ </section>
+ <section class="panel" id="p1"><div class="chips" id="chips"></div><div id="buyall" style="margin-top:8px"></div><h2>Menu kafe</h2><div id="cups"></div><h2>Dekorasi kafe</h2><div id="dec"></div><h2>Upgrade per ketuk</h2><div id="tup"></div><h2>Peralatan &amp; pegawai</h2><div id="ups"></div><div class="ad" id="ban2" style="margin-top:10px">Ruang iklan banner</div></section>
+ <section class="panel" id="p2"><h2>Quest besar</h2><div id="qs"></div><h2>Misi harian</h2><div id="dm"></div><h2>Franchise</h2><div id="fr"></div><h2>Misi (+2% bonus tiap misi)</h2><div id="ach"></div></section>
+ <section class="panel" id="p3"><h2>Roda hadiah harian</h2><div id="wh"><div class="wp">▼</div><div id="wheel"></div><p class="hint" id="wst"></p><button class="buy" id="wbtn" style="display:block;margin:6px auto">Putar</button></div><h2>Hadiah &amp; bonus</h2><div id="shop"></div><h2>Kode redeem</h2><div id="rd"></div><h2>Toko premium (demo)</h2><div id="iap"></div></section>
+ <section class="panel" id="p4"><h2>Pembaruan</h2><div id="upd"></div><div id="ulog" style="margin-top:8px"></div><h2>Statistik</h2><div id="stats"></div><h2>Pengaturan</h2><div id="set"></div></section>
+</div>
+<nav id="nav"><button class="on"><i>☕</i>Kafe</button><button><i>🧾</i>Kelola</button><button><i>🏅</i>Misi</button><button><i>🛒</i>Toko</button><button><i>⚙️</i>Lainnya</button></nav>
+</div>
+<button id="vip" hidden aria-label="Pelanggan VIP">🤩</button>
+<div id="ov" role="dialog" aria-modal="true"><div class="adbox"><b id="adttl">Iklan</b><!-- Area iklan asli muncul di sini --><div class="adfake">Area iklan</div><button class="buy" id="adclose">Tutup</button></div></div>
+<div id="toast" role="status"></div>
+<script>
+var UPS=[
+{k:'click',n:'Resep lebih enak',d:'+Rp 1 per ketuk',b:15,g:1.3,c:0,t:1},
+{k:'bean',n:'Biji kopi pilihan',d:'+Rp 8 per ketuk',b:2000,g:1.3,c:0,t:8},
+{k:'tamp',n:'Tamper presisi',d:'+Rp 25 per ketuk',b:12000,g:1.3,c:0,t:25},
+{k:'art',n:'Latte art',d:'+Rp 60 per ketuk',b:40000,g:1.3,c:0,t:60},
+{k:'sirup',n:'Sirup racikan sendiri',d:'+Rp 200 per ketuk',b:250000,g:1.3,c:0,t:200},
+{k:'sca',n:'Sertifikat barista',d:'+Rp 1.500 per ketuk',b:3000000,g:1.3,c:0,t:1500},
+{k:'crit',n:'Pelanggan royal',d:'+1% peluang kritis (uang ×5)',b:5000,g:1.35,c:0,cr:1},
+{k:'esp',n:'Mesin espresso',d:'+2 per detik',b:50,g:1.1,c:2},
+{k:'bar',n:'Barista',d:'+10 per detik',b:400,g:1.1,c:10},
+{k:'gil',n:'Gilingan listrik',d:'+28 per detik',b:1500,g:1.1,c:28},
+{k:'kasir',n:'Kasir & pelayan',d:'+50 per detik',b:3500,g:1.1,c:50},
+{k:'qris',n:'Kasir digital QRIS',d:'+120 per detik',b:9000,g:1.1,c:120},
+{k:'dapur',n:'Dapur roti',d:'+250 per detik',b:30000,g:1.1,c:250},
+{k:'promo',n:'Promosi media sosial',d:'+700 per detik',b:90000,g:1.1,c:700},
+{k:'cab',n:'Cabang baru',d:'+1.200 per detik',b:250000,g:1.1,c:1200},
+{k:'ojol',n:'Layanan antar online',d:'+2.800 per detik',b:600000,g:1.1,c:2800},
+{k:'pab',n:'Pabrik kopi',d:'+6.500 per detik',b:2000000,g:1.1,c:6500},
+{k:'sangrai',n:'Pabrik sangrai biji',d:'+30.000 per detik',b:9000000,g:1.1,c:30000},
+{k:'kota',n:'Kafe waralaba kota',d:'+170.000 per detik',b:60000000,g:1.1,c:170000},
+{k:'kebun',n:'Kebun kopi sendiri',d:'+1 jt per detik',b:500000000,g:1.1,c:1000000}];
+var CUPS=[{n:'Kopi tubruk',i:'☕',m:1,c:0,col:'#f5b82e'},{n:'Es kopi susu',i:'🧋',m:3,c:150,col:'#d9b38c'},{n:'Kopi + roti bakar',i:'🍞',m:8,c:1500,col:'#ffc978'},{n:'Kopi + croissant',i:'🥐',m:20,c:15000,col:'#ffd54a'},{n:'Paket dessert',i:'🍰',m:50,c:150000,col:'#ff9fb5'},{n:'Brunch lengkap',i:'🍳',m:120,c:2000000,col:'#ffe29a'},{n:'Menu degustasi',i:'🍽️',m:300,c:25000000,col:'#c9b6ff'},{n:'Kopi langka spesial',i:'🌟',m:800,c:300000000,col:'#ffd54a'}];
+var S={rp:100,total:0,run:0,taps:0,lvl:{},cup:0,boostEnd:0,noAds:false,fr:0,vip:0,ach:{},day:0,streak:0,snd:true,vib:true,seen:0,name:'Kafe Senja',codes:{},bc:0,cr:0,theme:'',tut:0,td:0,prem:{},sp:{},rv5:0,vmax:0,seenV:0,qd:{},spinDay:0,spinX:0,hist:[],mgr:false,eco:false,wl:false,dec:{},dm:{d:0,p:[0,0,0],c:[0,0,0]},os:0};
+UPS.forEach(function(u){S.lvl[u.k]=0});
+try{var raw=localStorage.getItem('warung-kopi');if(raw){var o=JSON.parse(raw);
+ Object.keys(o).forEach(function(k){if(k!=='lvl'&&k in S)S[k]=o[k]});
+ UPS.forEach(function(u){S.lvl[u.k]=(o.lvl&&o.lvl[u.k])||0});
+ if(!o.total){S.total=S.run=S.rp}S.cup=Math.min(S.cup,CUPS.length-1)}}catch(e){}
+var ACH=[
+{id:'t1',n:'Tukang seduh',d:'Layani 50 pelanggan',g:50,v:function(){return S.taps}},
+{id:'t2',n:'Jari baja',d:'Layani 500 pelanggan',g:500,v:function(){return S.taps}},
+{id:'t3',n:'Tangan dewa',d:'Layani 5.000 pelanggan',g:5000,v:function(){return S.taps}},
+{id:'e1',n:'Modal pertama',d:'Omzet Rp 1 rb',g:1e3,v:function(){return S.total}},
+{id:'e2',n:'Juragan',d:'Omzet Rp 1 jt',g:1e6,v:function(){return S.total}},
+{id:'e3',n:'Sultan',d:'Omzet Rp 1 M',g:1e9,v:function(){return S.total}},
+{id:'c1',n:'Kolektor cangkir',d:'Buka menu paket dessert',g:4,v:function(){return S.cup}},
+{id:'u1',n:'Pecinta espresso',d:'Punya 10 mesin espresso',g:10,v:function(){return S.lvl.esp}},
+{id:'f1',n:'Waralaba pertama',d:'Buka 1 franchise',g:1,v:function(){return S.fr}},
+{id:'v1',n:'Ramah pelanggan',d:'Layani 5 pelanggan VIP',g:5,v:function(){return S.vip}},
+{id:'k1',n:'Beruntung',d:'Kritis 50 kali',g:50,v:function(){return S.cr}},
+{id:'k2',n:'Lincah',d:'Combo 30 ketukan',g:30,v:function(){return S.bc}}];
+var $=function(i){return document.getElementById(i)},cur=0,A=1,fc=0;
+function st(e,t){if(e.textContent!==t)e.textContent=t}
+function fmt(n){n=Math.floor(n);if(n>=1e12)return (n/1e12).toFixed(2)+' T';if(n>=1e9)return (n/1e9).toFixed(2)+' M';if(n>=1e6)return (n/1e6).toFixed(2)+' jt';return n.toLocaleString('id-ID')}
+function toast(t,ms){var e=$('toast');e.textContent=t;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=''},ms||2800)}
+function vib(n){if(S.vib&&navigator.vibrate)navigator.vibrate(n)}
+var AC;function snd(f){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.05)}catch(e){}}
+function done(){var n=0;ACH.forEach(function(a){if(S.ach[a.id])n++});return n}
+var rush=0,combo=0,lastTap=0,lastAd=Date.now();
+function applyTheme(){if(S.theme)document.documentElement.dataset.theme=S.theme;else document.documentElement.removeAttribute('data-theme')}applyTheme();
+var DECOR=[{n:'Lampu gantung',i:'🪔',c:5000},{n:'Tanaman hias',i:'🪴',c:25000},{n:'Lukisan dinding',i:'🖼️',c:150000},{n:'Sofa nyaman',i:'🛋️',c:800000},{n:'Musik live',i:'🎸',c:5000000},{n:'AC dan kipas',i:'❄️',c:400000},{n:'Papan menu kapur',i:'🪧',c:2000},{n:'Mesin kopi antik',i:'🏺',c:20000000},{n:'Taman outdoor',i:'⛲',c:100000000}];
+var ord=null;
+// ===== Pembaruan mingguan: tiap Sabtu 08.00 WIB (01.00 UTC) membuka satu update, kadang besar kadang kecil =====
+var U0=Date.UTC(2026,11,19,1,0,0),UBON=1;
+var UPD=[
+{n:'Ngopi Akhir Tahun',big:0,log:['Event baru: Libur Natal 🎄','Ulasan pelanggan baru'],ev:[{n:'Libur Natal 🎄',m:1.3,d:60}],rt:[['Suasana Natal di sini hangat banget!',5]]},
+{n:'Tahun Baru Meriah',big:1,bonus:.03,log:['Menu baru: Kopi tahun baru 🎆','Dekorasi baru: Kembang api mini','Tamu spesial baru: Influencer','Event baru: Malam tahun baru','Bonus update +3%'],cup:[{n:'Kopi tahun baru',i:'🎆',m:2000,c:3e9,col:'#c9b6ff'}],dec:[{n:'Kembang api mini',i:'🎆',c:5e8}],sp:[{n:'Influencer',i:'✨',p:90,m:1.4,d:40,t:'Influencer mampir dan live Instagram!',c:'Spot foto kafe ini cakep banget.'}],ev:[{n:'Malam tahun baru 🎆',m:1.5,d:45}]},
+{n:'Diskon Awal Tahun',big:0,bonus:.01,log:['Event baru: Diskon awal tahun','Ulasan baru','Bonus update +1%'],ev:[{n:'Diskon awal tahun 🏷️',m:1.25,d:60}],rt:[['Diskonnya bikin kalap ngopi.',4]]},
+{n:'Robot Barista',big:1,bonus:.03,log:['Upgrade baru: Robot barista dan Resep rahasia','Tamu spesial baru: Koki selebriti','Bonus update +3%'],up:[{k:'robot',n:'Robot barista',d:'+400.000 per detik',b:3e9,g:1.1,c:4e5},{k:'rahasia',n:'Resep rahasia',d:'+Rp 10.000 per ketuk',b:2e7,g:1.3,c:0,t:1e4}],sp:[{n:'Koki selebriti',i:'👨‍🍳',p:120,m:1.5,d:30,t:'Koki selebriti memuji kopimu!',c:'Teknik seduhnya presisi.'}]},
+{n:'Musim Hujan',big:0,log:['Event baru: Hujan produktif','Ulasan baru'],ev:[{n:'Hujan produktif ☕',m:1.2,d:60}],rt:[['Hujan-hujan paling enak ngopi di sini.',5]]},
+{n:'Suasana Baru',big:0,bonus:.01,log:['Dekorasi baru: Rak buku','Bonus update +1%'],dec:[{n:'Rak buku',i:'📚',c:8e8}]},
+{n:'Menyambut Imlek',big:1,bonus:.03,log:['Menu baru: Kopi Imlek 🧧','Dekorasi baru: Lampion','Event baru: Pasar Imlek','Bonus update +3%'],cup:[{n:'Kopi Imlek',i:'🧧',m:5000,c:3e10,col:'#ff8a80'}],dec:[{n:'Lampion merah',i:'🏮',c:2e9}],ev:[{n:'Pasar Imlek 🧧',m:1.4,d:45}]},
+{n:'Hari Imlek',big:0,log:['Event baru: Perayaan Imlek','Ulasan baru'],ev:[{n:'Perayaan Imlek 🧧',m:1.5,d:60}],rt:[['Suasana Imlek-nya meriah!',5]]}];
+function relN(){var n=0;UPD.forEach(function(u,i){if(Date.now()>=U0+i*6048e5)n++});return n}
+var RELV=relN(),notiV=RELV;
+(function(){var sv=(typeof o!=='undefined'&&o&&o.lvl)||{};
+ UPD.slice(0,RELV).forEach(function(u){(u.cup||[]).forEach(function(c){CUPS.push(c)});(u.dec||[]).forEach(function(d){DECOR.push(d)});(u.up||[]).forEach(function(x){UPS.push(x);S.lvl[x.k]=sv[x.k]||0});UBON*=1+(u.bonus||0)});
+ if(typeof o!=='undefined'&&o&&o.cup>S.cup)S.cup=Math.min(o.cup,CUPS.length-1)})();
+function decN(){var n=0;DECOR.forEach(function(d,i){if(S.dec[i])n++});return n}
+function decIcons(){var s='';DECOR.forEach(function(d,i){if(S.dec[i])s+=d.i});return s}
+function gm(){return (1+.25*S.fr)*(1+.02*done())*(1+.04*decN())*(S.boostEnd>Date.now()?2:1)*(rush>Date.now()?1.5:1)*(S.prem.vip?1.25:1)*UBON*vm()}
+function cps(){var t=0;UPS.forEach(function(u){t+=S.lvl[u.k]*u.c});return t*gm()}
+function power(){var t=2;UPS.forEach(function(u){t+=S.lvl[u.k]*(u.t||0)});return t*CUPS[S.cup].m*gm()}
+function add(n){S.rp+=n;S.total+=n;S.run+=n;S.td+=n}
+function req(){return 2e6*Math.pow(3,S.fr)}
+function cN(u,n){return Math.ceil(u.b*Math.pow(u.g,S.lvl[u.k])*(Math.pow(u.g,n)-1)/(u.g-1))}
+function an(u){if(A!=='max')return A;var n=0;while(n<500&&cN(u,n+1)<=S.rp)n++;return Math.max(1,n)}
+function row(p,id,t,s,fn,extra){var r=document.createElement('div');r.className='row';
+ r.innerHTML='<div><b id="t-'+id+'">'+t+'</b><small id="s-'+id+'">'+s+'</small>'+(extra||'')+'</div>'+(fn?'<button class="buy" id="b-'+id+'"></button>':'');
+ $(p).appendChild(r);if(fn)r.querySelector('button').onclick=fn}
+function dayNo(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)}
+
+// Tab
+Array.prototype.forEach.call($('nav').children,function(b,i){b.onclick=function(){if(i!==cur&&Date.now()-lastAd>24e4&&S.taps>50){lastAd=Date.now();showAd('interstitial')}cur=i;
+ Array.prototype.forEach.call($('nav').children,function(x,j){x.className=j===i?'on':''});
+ for(var j=0;j<5;j++)$('p'+j).className='panel'+(j===i?' on':'');draw()}});
+
+// Ketuk
+function pop(e,t){var h=$('tap'),r=h.getBoundingClientRect(),s=document.createElement('span');s.className='pop'+(t.charAt(0)==='K'?' crit':'');s.textContent=t;
+ s.style.left=(e.clientX-r.left-10)+'px';s.style.top=(e.clientY-r.top-20)+'px';h.appendChild(s);setTimeout(function(){s.remove()},700)}
+$('cup').addEventListener('pointerdown',function(e){e.preventDefault();var n=Date.now();combo=n-lastTap<700?combo+1:1;lastTap=n;if(combo>S.bc)S.bc=combo;
+ var k=Math.random()<(critEnd>n?1:Math.min(.05+.01*S.lvl.crit,.5)),p=power()*(1+Math.min(combo,50)*.02)*(k?5:1);add(p);S.taps++;S.dm.p[0]++;if(k){S.cr++;S.dm.p[1]++}if(ord)ord.got++;vib(k?[15,30,15]:8);snd(k?900:480+(S.taps%8)*40);pop(e,(k?'KRITIS! +':'+')+fmt(p));
+ draw()});
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+
+// Upgrade
+[1,10,'max'].forEach(function(v){var b=document.createElement('button');b.className='chip'+(v===1?' on':'');b.textContent=v==='max'?'Maks':'×'+v;
+ b.onclick=function(){A=v;Array.prototype.forEach.call($('chips').children,function(x){x.className='chip'});b.className='chip on';draw()};$('chips').appendChild(b)});
+CUPS.forEach(function(c,i){if(!i)return;row('cups','c'+i,c.i+' '+c.n,'Harga jual ×'+c.m+' per pelanggan',function(){if(S.cup===i-1&&S.rp>=c.c){S.rp-=c.c;S.cup=i;vib(15);ka();toast('Menu baru dibuka: '+c.n);draw()}})});
+UPS.forEach(function(u){row(u.t||u.cr?'tup':'ups',u.k,u.n,u.d,function(){var n=an(u),c=cN(u,n);if(S.rp>=c){S.rp-=c;S.lvl[u.k]+=n;vib(10);ka();draw()}})});
+
+// Misi + franchise
+row('fr','fr','Buka franchise','',function(){if(S.run<req())return;if(!fc){fc=1;setTimeout(function(){fc=0},3000);draw();return}
+ fc=0;S.fr++;S.rp=0;S.run=0;UPS.forEach(function(u){S.lvl[u.k]=0});toast('Franchise dibuka! Bonus permanen +25%');vib([40,60,40]);draw()});
+ACH.forEach(function(a){row('ach','a'+a.id,a.n,a.d,null,'<div class="bar"><i id="g-'+a.id+'"></i></div>')});
+var DM=[{n:'Layani 100 pelanggan',g:100},{n:'Dapat 5 ketukan kritis',g:5},{n:'Selesaikan 3 pesanan khusus',g:3}];
+DM.forEach(function(m,i){row('dm','m'+i,m.n,'',function(){var d=S.dm;if(d.c[i]||d.p[i]<m.g)return;d.c[i]=1;var g=1000+cps()*300;add(g);toast('Misi harian selesai! +Rp '+fmt(g));vib([20,40,20]);draw()},'<div class="bar"><i id="gm'+i+'"></i></div>')});
+DECOR.forEach(function(d,i){row('dec','x'+i,d.i+' '+d.n,'+4% pendapatan dan +0,4 rating',function(){if(!S.dec[i]&&S.rp>=d.c){S.rp-=d.c;S.dec[i]=1;vib(15);ka();toast('Dekorasi baru: '+d.n);draw()}})});
+row('stats','st','Ringkasan','');
+
+// Toko
+row('shop','daily','Hadiah harian','',function(){if(!needOn())return;var d=dayNo();if(S.day===d)return;S.streak=S.day===d-1?S.streak+1:1;S.day=d;
+ var g=(500+cps()*600)*Math.min(S.streak,7);add(g);toast('Hadiah harian +Rp '+fmt(g));vib([20,40,20]);draw()});
+row('shop','ad','Bonus ×2 selama 60 detik','Tonton iklan singkat',function(){showAd('rewarded',giveBoost)});
+row('iap','noad','Hapus iklan','Pembelian satu kali (demo)',function(){if(!needOn())return;S.noAds=true;toast('Demo: iklan banner dan layar penuh dimatikan');draw()});
+row('iap','pack','Paket pemula: Rp 50 jt','Rp 15.000 (demo, belum ada pembayaran asli)',function(){if(!needOn())return;add(5e7);toast('Demo: +Rp 50 jt');draw()});
+// Kode redeem: tambah atau ubah kode di sini. Tiap kode hanya bisa dipakai sekali per pemain.
+var CODES={
+KOPIPAGI:function(){var g=Math.max(2000,cps()*300);add(g);return 'Rp '+fmt(g)},
+BARISTA:function(){var g=Math.max(50000,cps()*900);add(g);return 'Rp '+fmt(g)},
+TRAKTIRAN:function(){var g=Math.max(1e6,cps()*3600);add(g);return 'Rp '+fmt(g)},
+SENJA2026:function(){S.boostEnd=Math.max(S.boostEnd,Date.now())+6e5;return 'Bonus ×2 selama 10 menit'},
+MENUBARU:function(){if(S.cup<CUPS.length-1){S.cup++;return 'Menu baru dibuka: '+CUPS[S.cup].n}var g=Math.max(1e5,cps()*600);add(g);return 'Rp '+fmt(g)}
+};
+row('rd','rd','Masukkan kode','',function(){
+ var c=$('cd').value.replace(/\s/g,'').toUpperCase();if(!c)return;
+ if(!needOn())return;if(!CODES[c]){toast('Kode tidak valid');vib(60);return}
+ if(S.codes[c]){toast('Kode ini sudah kamu pakai');return}
+ S.codes[c]=1;var r=CODES[c]();$('cd').value='';toast('🎁 Kode berhasil! '+r);vib([20,40,20]);draw()
+},'<input id="cd" maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="Contoh: KOPIPAGI" aria-label="Kode redeem">');
+$('b-rd').textContent='Tukar';
+row('set','nm','Nama kafe','',null,'<input id="nm" maxlength="20" aria-label="Nama kafe">');
+$('nm').value=S.name;$('nm').oninput=function(){S.name=this.value.slice(0,20)||'Kafe Senja'};
+row('set','th','Tema','',function(){S.theme=S.theme===''?'light':S.theme==='light'?'dark':'';applyTheme();draw()});
+
+
+row('set','snd','Suara','',function(){S.snd=!S.snd;draw()});
+row('set','vib','Getar','',function(){S.vib=!S.vib;vib(30);draw()});
+var rstN=0,rstT;
+row('set','rst','Mulai ulang dari nol','Menghapus SEMUA progres: uang, menu, upgrade, misi, kode, dan pengaturan',function(){
+ var b=this,W=['Peringatan 1/4: semua uang dan omzetmu akan hilang.','Peringatan 2/4: semua menu, upgrade, dan dekorasi akan hilang.','Peringatan 3/4: misi, franchise, dan kode redeem akan hilang.','Peringatan 4/4: ini tidak bisa dibatalkan! Ketuk sekali lagi untuk menghapus semuanya.'];
+ clearTimeout(rstT);
+ if(rstN>=4){window.wiping=true;try{localStorage.removeItem('warung-kopi')}catch(e){}location.reload();return}
+ toast(W[rstN]);st($('s-rst'),W[rstN]);vib(40);rstN++;b.textContent=rstN<4?'Lanjut ('+rstN+'/4)':'HAPUS SEMUA';
+ rstT=setTimeout(function(){rstN=0;b.textContent='Reset';st($('s-rst'),'Dibatalkan, progresmu aman')},8000)});
+$('b-rst').textContent='Reset';
+
+// Iklan: satu-satunya titik pasang SDK iklan asli (AdMob, AdSense for Games, Unity Ads)
+function giveBoost(){S.boostEnd=Date.now()+60000;toast('Bonus ×2 aktif selama 60 detik')}
+// ===== Jembatan AdMob (aktif hanya di aplikasi Android hasil Capacitor) =====
+// Selama pengembangan ADS.test = true dan memakai ID iklan uji milik Google.
+// Sebelum rilis: ganti ID di bawah dengan ID unit iklanmu sendiri, lalu ubah test menjadi false.
+var ADS={test:true,
+ banner:'ca-app-pub-3940256099942544/6300978111',
+ inter:'ca-app-pub-3940256099942544/1033173712',
+ reward:'ca-app-pub-3940256099942544/5224354917'};
+var NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+var AM=NATIVE&&Capacitor.Plugins&&Capacitor.Plugins.AdMob;
+var bannerOn=false;
+async function adsInit(){
+ if(!AM)return;
+ try{
+  await AM.initialize({initializeForTesting:ADS.test});
+  try{var ci=await AM.requestConsentInfo();if(ci.isConsentFormAvailable&&ci.status==='REQUIRED')await AM.showConsentForm()}catch(e){}
+  if(!S.noAds){await AM.showBanner({adId:ADS.banner,adSize:'BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS.test});bannerOn=true;$('app').style.paddingBottom='56px'}
+ }catch(e){console.error('AdMob init gagal',e)}
+}
+async function nativeAd(type,onDone){
+ try{
+  if(type==='rewarded'){
+   await AM.prepareRewardVideoAd({adId:ADS.reward,isTesting:ADS.test});
+   var r=await AM.showRewardVideoAd();
+   if(r&&onDone)onDone();
+  }else{
+   await AM.prepareInterstitial({adId:ADS.inter,isTesting:ADS.test});
+   await AM.showInterstitial();
+  }
+ }catch(e){if(type==='rewarded')toast('Iklan belum tersedia, coba lagi sebentar lagi')}
+}
+setInterval(function(){if(AM&&S.noAds&&bannerOn){bannerOn=false;$('app').style.paddingBottom='0';AM.removeBanner().catch(function(){})}},2000);
+function showAd(type,onDone){
+ if(S.noAds&&type==='interstitial')return;if(!navigator.onLine){if(type==='rewarded')toast('📴 Iklan butuh internet');return}
+ if(AM){nativeAd(type,onDone);return}
+ var n=type==='rewarded'?5:4,ov=$('ov'),cl=$('adclose');
+ st($('adttl'),type==='rewarded'?'Tonton iklan untuk bonus ×2':'Iklan');
+ ov.className='on';cl.disabled=true;cl.textContent='Tutup dalam '+n;
+ var t=setInterval(function(){n--;if(n>0){cl.textContent='Tutup dalam '+n}else{clearInterval(t);cl.disabled=false;cl.textContent=type==='rewarded'?'Ambil hadiah':'Tutup'}},1000);
+ cl.onclick=function(){ov.className='';if(onDone)onDone()};
+}
+
+// Pelanggan VIP
+function vipLoop(ms){setTimeout(function(){var b=$('vip');if(cur===0&&$('ov').className===''){b.style.left=(8+Math.random()*70)+'%';b.style.top=(22+Math.random()*40)+'%';b.hidden=false;setTimeout(function(){b.hidden=true},9000)}vipLoop(45000+Math.random()*45000)},ms)}
+$('vip').onclick=function(){this.hidden=true;var g=Math.max(cps()*120,power()*60,100);add(g);S.vip++;toast('Pelanggan VIP! +Rp '+fmt(g));vib([20,40,20]);draw()};
+vipLoop(20000);
+// Jam sibuk: pendapatan ×1,5 selama 30 detik, muncul tiap 2,5 sampai 4 menit
+function rushLoop(ms){setTimeout(function(){rush=Date.now()+30000;toast('🔥 Jam sibuk! Pendapatan ×1,5 selama 30 detik');vib([30,40,30]);rushLoop(150000+Math.random()*90000)},ms)}
+rushLoop(60000);
+// Misi harian berganti tiap hari; pesanan khusus muncul tiap 70 sampai 120 detik
+// Target berikutnya: barang termurah yang belum dibeli
+function goal(){var b=null;function t(n,c){if(!b||c<b.c)b={n:n,c:c}}
+ if(S.cup<CUPS.length-1)t('menu '+CUPS[S.cup+1].n,CUPS[S.cup+1].c);
+ UPS.forEach(function(u){t(u.n,cN(u,1))});
+ DECOR.forEach(function(d,i){if(!S.dec[i])t(d.n,d.c)});
+ return b}
+// Titik merah di menu bawah kalau ada yang bisa dilakukan
+function navDots(){var n=$('nav').children,g=goal();
+ n[1].classList.toggle('dot',S.rp>=g.c&&cur!==1);
+ n[2].classList.toggle('dot',(S.dm.p.some(function(p,i){return p>=DM[i].g&&!S.dm.c[i]})||S.run>=req())&&cur!==2);
+ n[3].classList.toggle('dot',(S.day!==dayNo()||S.spinDay!==dayNo())&&cur!==3);n[4].classList.toggle('dot',(S.seenV<RELV||relN()>RELV)&&cur!==4)}
+$('tutok').onclick=function(){S.tut=1;draw()};
+// Pelanggan berjalan melewati kafe
+var CU=['🧑','👩','👨','👵','👴','🧒'];
+setInterval(function(){if(cur!==0||document.hidden)return;if(S.eco||Math.random()>Math.min(1,vm()*.8))return;var s=document.createElement('span');s.className='cust';s.textContent=CU[Math.floor(Math.random()*CU.length)];s.style.bottom=(Math.random()*8)+'px';$('walk').appendChild(s);if(Math.random()<.04)review();setTimeout(function(){s.remove()},7200)},1800);
+var RV=[['Budi','Kopinya mantap!'],['Sari','Suasananya nyaman banget.'],['Andi','Pelayanannya cepat.'],['Dewi','Es kopi susunya enak.'],['Rina','Tempat favorit buat kerja.']];
+function review(){var r=RV[Math.floor(Math.random()*RV.length)],t=Math.max(50,cps()*15);add(t);toast('⭐⭐⭐⭐⭐ '+r[0]+': '+r[1]+' Tip +Rp '+fmt(t))}
+function ka(){snd(660);setTimeout(function(){snd(880)},90)}
+// ===== Pengunjung, cuaca dan event, tamu spesial, ulasan, siaran langsung, fitur berbayar =====
+var vis=1,visT=1,visP=1,ev=null,evEnd=0,spm=1,spEnd=0,spTxt='',live=false,liveStart=0,liveCd=0,viewers=0,FEED=[],feedD=1;
+var EV=[{n:'Hujan deras ☔',m:.7,d:60},{n:'Gerimis 🌦️',m:.85,d:45},{n:'Hari libur nasional 🎉',m:1.3,d:60},{n:'Akhir pekan ramai 🛍️',m:1.15,d:60},{n:'Mati lampu 🔦',m:.6,d:30},{n:'Festival dekat kafe 🎪',m:1.4,d:45}];
+var SP=[
+{n:'Artis',i:'🌟',p:150,m:1.6,d:30,t:'Artis mengunjungi toko Anda!',c:'Kopinya enak banget, aku posting di Instagram ya!'},
+{n:'YouTuber',i:'📹',p:60,m:1.35,d:40,t:'YouTuber mengunjungi toko Anda!',c:'Bikin video review kafe ini ah.'},
+{n:'Streamer',i:'🎮',p:70,m:1.3,d:40,t:'Streamer live dari toko Anda!',c:'Chat, kopinya mantap!'},
+{n:'Food blogger',i:'📸',p:40,m:1.2,d:40,t:'Food blogger datang!',c:'Plating-nya cantik banget.'},
+{n:'Atlet',i:'🏅',p:100,m:1.4,d:30,t:'Atlet terkenal mampir!',c:'Es kopi susunya bikin semangat.'},
+{n:'Pejabat',i:'🎩',p:250,m:1.8,d:30,t:'Pejabat kota meninjau kafe Anda!',c:'Usaha lokal yang bagus.'}];
+var PREM=[
+{k:'vip',n:'VIP Pass bulanan',d:'Pendapatan +25% permanen',p:'Rp 49.000/bln'},
+{k:'auto',n:'Asisten kasir',d:'Melayani 2 pelanggan otomatis tiap detik',p:'Rp 19.000'},
+{k:'luck',n:'Pelanggan setia',d:'Peluang tamu spesial 2×',p:'Rp 25.000'},
+{k:'studio',n:'Studio streaming pro',d:'Bonus pengunjung dari live 2×',p:'Rp 35.000'},
+{k:'offl',n:'Penjaga kafe malam',d:'Pendapatan offline 100%, sampai 24 jam',p:'Rp 20.000'},
+{k:'gold',n:'Skin cangkir emas',d:'Tampilan cangkir eksklusif',p:'Rp 9.000'},
+{k:'sultan',n:'Paket Sultan',d:'Rp 5 M langsung dan tanpa iklan',p:'Rp 99.000'}];
+var RN=['Budi','Sari','Andi','Dewi','Rina','Joko','Maya','Tono','Lina','Fajar'];
+var RT=[['Kopinya mantap!',5],['Suasananya nyaman banget.',5],['Pelayanannya cepat.',5],['Es kopi susunya enak.',5],['Tempat favorit buat kerja.',5],['Agak ramai, tapi worth it.',4],['Harganya pas di kantong.',4],['Antriannya lumayan panjang.',3],['Roti bakarnya kurang hangat.',3]];
+UPD.slice(0,RELV).forEach(function(u){(u.ev||[]).forEach(function(e){EV.push(e)});(u.sp||[]).forEach(function(s){SP.push(s)});(u.rt||[]).forEach(function(r){RT.push(r)})});
+var CH=['Halo kak, salam dari Bandung!','Kopinya kelihatan enak!','Next bikin menu baru dong','Gas terus kafenya!','Besok mampir ah','Baristanya keren'];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function needOn(){if(navigator.onLine)return true;toast('📴 Kamu sedang offline. Fitur ini butuh internet.');return false}
+function rawc(){var t=0;UPS.forEach(function(u){t+=S.lvl[u.k]*u.c});return t}
+function vm(){var n=Date.now(),l=live?1+Math.min(.15,viewers/1000)*(S.prem.studio?2:1):1;return vis*(ev&&evEnd>n?ev.m:1)*(spEnd>n?spm:1)*l}
+function vcount(){return Math.round((10+Math.pow(rawc(),.55)*2+decN()*4)*vm())}
+function feed(n,t,s){FEED.unshift({n:n,t:t,s:s});FEED=FEED.slice(0,6);feedD=1}
+function status(){var n=Date.now(),s='';if(ev&&evEnd>n)s+=ev.n+' ('+(ev.m>=1?'+':'')+Math.round((ev.m-1)*100)+'%) '+Math.ceil((evEnd-n)/1000)+' dtk · ';if(spEnd>n)s+=spTxt+' datang · ';if(live)s+='🔴 LIVE 👀 '+viewers+' · ';if(!navigator.onLine)s+='📴 Offline: sebagian fitur terkunci';return s}
+function trig(s){spm=s.m;spEnd=Date.now()+s.d*1000;spTxt=s.i+' '+s.n;S.sp[s.n]=(S.sp[s.n]||0)+1;var g=Math.max(500,cps()*60);add(g);toast(s.i+' '+s.t+' (kemunculan 1/'+s.p+') Tip +Rp '+fmt(g),5000);feed(s.i+' '+s.n,s.c,5);vib([30,50,30,50,30])}
+function genRev(){var r=pick(RT),t=r[0];if(ev&&evEnd>Date.now()&&ev.m<1)t='Hujan-hujan tetap ngopi di sini. '+t;if(r[1]>=5&&Math.random()<.2){var g=Math.max(50,cps()*10);add(g);t+=' (tip Rp '+fmt(g)+')'}if(r[1]===5)S.rv5++;feed(pick(RN),t,r[1])}
+function stopLive(){live=false;liveCd=Date.now()+60000;toast('Siaran selesai. Bisa live lagi 1 menit lagi.')}
+setInterval(function(){vis+=(visT-vis)*.03;if(Math.random()<.05)visT=.75+Math.random()*.6;if(S.mgr)buyAll(5,.5)},1000);
+setInterval(function(){visP=vis},6000);
+setInterval(function(){if(!document.hidden)genRev()},15000);
+setInterval(function(){if(!navigator.onLine||spEnd>Date.now())return;SP.forEach(function(s){if(spEnd<=Date.now()&&Math.random()<(S.prem.luck?2:1)/s.p)trig(s)})},10000);
+setInterval(function(){if(!live)return;if(!navigator.onLine){stopLive();toast('Siaran terputus karena offline');return}
+ if(Date.now()-liveStart>3e5){stopLive();return}
+ viewers=Math.min(300,viewers+Math.floor(Math.random()*6)+1);if(viewers>S.vmax)S.vmax=viewers;if(Math.random()<.4)chat('💬 '+pick(RN),pick(CH));
+ if(Math.random()<.12){var g=Math.max(100,cps()*12);add(g);chat('🎁 '+pick(RN),'mengirim donasi Rp '+fmt(g)+'!',1)}},3000);
+setInterval(function(){if(S.prem.auto){var p=power();add(p);S.taps++;S.dm.p[0]++;if(ord)ord.got++}},500);
+(function evLoop(ms){setTimeout(function(){if(!(ev&&evEnd>Date.now())){ev=pick(EV);evEnd=Date.now()+ev.d*1000;toast(ev.n+': pengunjung '+(ev.m<1?'turun ':'naik ')+Math.abs(Math.round((ev.m-1)*100))+'% selama '+ev.d+' detik',4000);feed('Info kafe',ev.n+(ev.m<1?' bikin kafe sepi.':' bikin kafe ramai!'),0)}evLoop(120000+Math.random()*120000)},ms)})(50000);
+window.addEventListener('offline',function(){toast('📴 Kamu offline. Sebagian fitur dikunci.',4000);draw()});
+window.addEventListener('online',function(){toast('✅ Kembali online');draw()});
+row('live','lv','🔴 Mode siaran langsung','',function(){
+ if(live){stopLive();return}if(!needOn())return;
+ if(liveCd>Date.now()){toast('Tunggu '+Math.ceil((liveCd-Date.now())/1000)+' detik sebelum live lagi');return}
+ live=true;liveStart=Date.now();viewers=3+decN()*2;toast('🔴 Kamu live! Penonton mulai berdatangan');chat('Sistem','Siaran langsung dimulai')});
+row('stats','sp','Koleksi tamu spesial','');
+// ===== Obrolan, quest, roda hadiah, dan fitur bantu =====
+var CHAT=[],chatD=1,spinning=false,wrot=0,critEnd=0,WL=null;
+function chat(n,t,d){CHAT.unshift({n:n,t:t,d:d});CHAT=CHAT.slice(0,8);chatD=1}
+function rating(){return Math.min(5,1+3*done()/ACH.length+.4*decN())}
+function buyAll(lim,frac){var n=0;while(n<lim){var b=null;UPS.forEach(function(u){var c=cN(u,1);if(!b||c<b.c)b={u:u,c:c}});if(!b||b.c>S.rp*frac)break;S.rp-=b.c;S.lvl[b.u.k]++;n++}return n}
+function wake(){if(!S.wl){try{if(WL)WL.release()}catch(e){}WL=null;return}try{navigator.wakeLock.request('screen').then(function(l){WL=l}).catch(function(){toast('Browser tidak mengizinkan layar menyala')})}catch(e){toast('Perangkat tidak mendukung fitur ini')}}
+var SPR=[
+{i:'💰',n:'Uang kecil',w:30,f:function(){var g=cps()*120+1000;add(g);return 'Rp '+fmt(g)}},
+{i:'💵',n:'Uang sedang',w:25,f:function(){var g=cps()*600+5000;add(g);return 'Rp '+fmt(g)}},
+{i:'💎',n:'Uang besar',w:12,f:function(){var g=cps()*3000+25000;add(g);return 'Rp '+fmt(g)}},
+{i:'⚡',n:'Bonus ×2',w:12,f:function(){S.boostEnd=Math.max(S.boostEnd,Date.now())+3e5;return 'Bonus ×2 selama 5 menit'}},
+{i:'🌟',n:'Tamu spesial',w:8,f:function(){var s=pick(SP);trig(s);return s.n+' datang'}},
+{i:'🔥',n:'Jam sibuk',w:8,f:function(){rush=Date.now()+90000;return 'Jam sibuk selama 90 detik'}},
+{i:'🎯',n:'Kritis 100%',w:4,f:function(){critEnd=Date.now()+30000;return 'Semua ketukan kritis selama 30 detik'}},
+{i:'🎰',n:'JACKPOT',w:1,f:function(){var g=cps()*12000+250000;add(g);return 'Rp '+fmt(g)}}];
+SPR.forEach(function(p,i){var s=document.createElement('span');s.textContent=p.i;s.style.transform='rotate('+(i*45+22.5)+'deg) translateY(-72px)';$('wheel').appendChild(s)});
+function doSpin(){var tot=0;SPR.forEach(function(p){tot+=p.w});var r=Math.random()*tot,idx=0;for(var i=0;i<SPR.length;i++){r-=SPR[i].w;if(r<0){idx=i;break}}
+ var c=idx*45+22.5,d=((-c-wrot)%360+360)%360;wrot+=1800+d;$('wheel').style.transform='rotate('+wrot+'deg)';spinning=true;vib(20);draw();
+ setTimeout(function(){spinning=false;var t=SPR[idx].f();ka();toast('🎡 '+SPR[idx].i+' '+SPR[idx].n+': '+t,5000);vib([30,50,30]);draw()},3300)}
+$('wbtn').onclick=function(){if(spinning||!needOn())return;
+ if(S.spinDay!==dayNo()){S.spinDay=dayNo();doSpin()}
+ else if(S.spinX>0){S.spinX--;doSpin()}
+ else showAd('rewarded',function(){doSpin()})};
+var QS=[
+{id:'r5',n:'Bintang 5',d:'Capai rating ⭐ 5,0',g:5,v:function(){return rating()},r:function(){var g=Math.max(5e7,cps()*7200);add(g);S.spinX+=3;return 'Rp '+fmt(g)+' dan 3 putaran roda'}},
+{id:'sp',n:'Koleksi lengkap',d:'Sambut semua jenis tamu spesial',g:SP.length,v:function(){var n=0;SP.forEach(function(s){if(S.sp[s.n])n++});return n},r:function(){var g=Math.max(2e7,cps()*3600);add(g);S.spinX+=2;return 'Rp '+fmt(g)+' dan 2 putaran roda'}},
+{id:'lv',n:'Bintang streaming',d:'Capai 100 penonton saat live',g:100,v:function(){return S.vmax},r:function(){var g=Math.max(1e7,cps()*1800);add(g);return 'Rp '+fmt(g)}},
+{id:'rv',n:'Raja ulasan',d:'Dapat 25 ulasan bintang 5',g:25,v:function(){return S.rv5},r:function(){var g=Math.max(1e7,cps()*1800);add(g);return 'Rp '+fmt(g)}},
+{id:'om',n:'Pengusaha sukses',d:'Kumpulkan omzet Rp 10 M',g:1e10,v:function(){return S.total},r:function(){var g=Math.max(1e8,cps()*7200);add(g);S.spinX+=1;return 'Rp '+fmt(g)+' dan 1 putaran roda'}}];
+QS.forEach(function(q){row('qs','q'+q.id,q.n,'',function(){if(S.qd[q.id]||q.v()<q.g)return;S.qd[q.id]=1;var r=q.r();toast('🏆 Quest selesai: '+q.n+'! '+r,5000);vib([40,60,40]);ka();draw()},'<div class="bar"><i id="gq'+q.id+'"></i></div>')});
+row('stats','hs','Omzet 7 hari terakhir','');
+function fmtWIB(t){return new Date(t).toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long'})}
+function updDraw(){var n=relN(),b=$('b-nx');
+ if(n>RELV){st($('t-nx'),'🆕 Update tersedia!');st($('s-nx'),'v1.'+n+' siap dipasang. Simpan dan muat ulang.');st(b,'Pasang');b.disabled=false}
+ else if(n<UPD.length){var t=U0+n*6048e5,ms=t-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);st($('t-nx'),'Update berikutnya (tiap Sabtu 08.00 WIB)');st($('s-nx'),fmtWIB(t)+', 08.00 WIB · '+(d?d+' hari ':'')+h+' jam '+m+' menit lagi');st(b,'Menunggu');b.disabled=true}
+ else{st($('t-nx'),'Update berikutnya');st($('s-nx'),'Segera hadir, pantau terus!');st(b,'Menunggu');b.disabled=true}
+ if(cur===4)S.seenV=RELV}
+row('upd','nx','Update berikutnya','',function(){if(relN()>RELV){save();location.reload()}});
+$('ulog').innerHTML=UPD.slice(0,RELV).map(function(u,i){return '<div class="row"><div><b>v1.'+(i+1)+' · '+u.n+' ('+(u.big?'Besar':'Kecil')+')</b><small>'+u.log.join(' · ')+'</small></div></div>'}).reverse().join('')+'<div class="row"><div><b>v1.0 · Rilis awal (Besar)</b><small>Kafe, menu, upgrade, misi, event, tamu spesial, siaran langsung, roda hadiah</small></div></div>';
+setInterval(function(){var n=relN();if(n>notiV){notiV=n;toast('🆕 Update v1.'+n+' tersedia! Buka tab Lainnya untuk memasang.',6000)}},30000);
+row('buyall','ba','Beli semua yang terjangkau','Membeli upgrade termurah sampai uang tidak cukup',function(){var n=buyAll(300,1);if(n){ka();toast('Membeli '+n+' upgrade');draw()}else toast('Uang belum cukup')});$('b-ba').textContent='Beli semua';
+row('set','mgr','Manajer otomatis','',function(){S.mgr=!S.mgr;draw()});
+row('set','eco','Mode hemat baterai','',function(){S.eco=!S.eco;draw()});
+row('set','wl','Layar tetap menyala','',function(){S.wl=!S.wl;wake();draw()});
+row('set','sh','Bagikan progres','Ajak teman mencoba kafemu',function(){var t='Kafe '+S.name+' ⭐ '+rating().toFixed(1)+', omzet Rp '+fmt(S.total)+'! Ayo main Warung Kopi Idle.',u=location.href;
+ if(navigator.share){navigator.share({title:'Warung Kopi Idle',text:t,url:u}).catch(function(){})}
+ else{try{navigator.clipboard.writeText(t+' '+u);toast('Teks disalin, tinggal tempel ke chat')}catch(e){toast('Tidak bisa membagikan di browser ini')}}});$('b-sh').textContent='Bagikan';
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&S.wl)wake()});
+document.addEventListener('pointerdown',function f(){document.removeEventListener('pointerdown',f);if(S.wl)wake()});
+PREM.forEach(function(p){row('iap','p'+p.k,p.n,p.d+' (demo)',function(){if(!needOn()||S.prem[p.k])return;S.prem[p.k]=1;if(p.k==='sultan'){add(5e9);S.noAds=true}toast('Demo: '+p.n+' aktif, belum ada pembayaran asli');ka();draw()})});
+row('shop','ad2','Panggil tamu spesial','Tonton iklan, satu tamu spesial datang',function(){if(!needOn())return;showAd('rewarded',function(){trig(pick(SP))})});
+row('shop','ad3','Usir hujan','Tonton iklan untuk menghapus cuaca buruk',function(){if(!needOn())return;if(!(ev&&evEnd>Date.now()&&ev.m<1)){toast('Tidak ada cuaca buruk sekarang');return}showAd('rewarded',function(){ev=null;evEnd=0;toast('☀️ Cuaca cerah kembali')})});
+row('shop','ad4','Untung dadakan','Tonton iklan untuk uang tunai',function(){if(!needOn())return;showAd('rewarded',function(){var g=Math.max(5000,cps()*300);add(g);toast('Untung dadakan +Rp '+fmt(g))})});
+function dmCheck(){var d=dayNo();if(S.dm.d!==d){if(S.dm.d)S.hist=(S.hist||[]).concat([S.td]).slice(-7);S.dm={d:d,p:[0,0,0],c:[0,0,0]};S.td=0}}
+function ordTick(){dmCheck();var e=$('order');
+ if(!ord){e.style.display='none';return}
+ var left=Math.ceil((ord.end-Date.now())/1000);
+ if(ord.got>=ord.need){var g=Math.max(cps()*90,power()*ord.need*3,200);add(g);S.os++;S.dm.p[2]++;toast('Pesanan selesai! +Rp '+fmt(g));vib([20,40,20]);ord=null;return}
+ if(left<=0){toast('Pelanggan pergi karena menunggu terlalu lama');ord=null;return}
+ e.style.display='';st(e,'🧑 Pesanan khusus: layani '+ord.got+' / '+ord.need+' pelanggan · sisa '+left+' dtk')}
+function orderLoop(ms){setTimeout(function(){if(!ord&&cur===0){ord={need:12+Math.floor(Math.random()*10),got:0,end:Date.now()+10000};toast('🧑 Pelanggan minta pesanan khusus! Ketuk cepat')}orderLoop(70000+Math.random()*50000)},ms)}
+orderLoop(40000);
+
+function draw(){
+ st($('cafe'),'🏪 '+S.name+' · ⭐ '+Math.min(5,1+3*done()/ACH.length+.4*decN()).toFixed(1)+' · '+fmt(S.taps)+' dilayani · 👥 '+vcount()+(vis>=visP?'↑':'↓')+' '+decIcons());ordTick();navDots();if(Date.now()-lastTap>1000)combo=0;st($('combo'),combo>1?'🔥 Combo ×'+(1+Math.min(combo,50)*.02).toFixed(2)+' ('+combo+' ketukan)':'');
+ st($('rp'),'Rp '+fmt(S.rp));st($('cps'),fmt(cps())+' per detik · '+fmt(power())+' per ketuk');
+ var l=Math.ceil((S.boostEnd-Date.now())/1000);st($('boost'),(l>0?'⚡ Bonus ×2: '+l+' detik ':'')+(rush>Date.now()?'🔥 Jam sibuk ×1,5: '+Math.ceil((rush-Date.now())/1000)+' dtk':'')+' '+status());
+ $('banner').style.display=(S.noAds||NATIVE)?'none':'';document.body.className=S.eco?'eco':'';
+ var cu=CUPS[S.cup];st($('cup'),cu.i);$('cup').style.background=S.prem.gold?'linear-gradient(135deg,#fff3b0,#ffc83a)':cu.col;
+ if(cur===0){var g=goal();st($('goalt'),S.rp>=g.c?'✅ Bisa dibeli sekarang: '+g.n+' (buka tab Kelola)':'🎯 Target: '+g.n+' · Rp '+fmt(S.rp)+' / Rp '+fmt(g.c));$('goalb').style.width=Math.min(100,S.rp/g.c*100)+'%';
+  var h=Math.floor(Date.now()/20000)%24,ph=h<5?['Dini hari','🌙','rgba(40,60,140,.45)']:h<11?['Pagi','🌅','rgba(255,200,90,.32)']:h<15?['Siang','☀️','rgba(120,200,255,.28)']:h<18?['Sore','🌇','rgba(255,130,70,.32)']:['Malam','🌙','rgba(40,60,140,.45)'];
+  st($('clk'),ph[1]+' '+('0'+h).slice(-2)+':00 · '+ph[0]);st($('deco'),decIcons());
+  if(chatD){chatD=0;$('chat').innerHTML=CHAT.length?CHAT.map(function(c){return '<div style="padding:4px 2px;border-bottom:1px solid var(--line)'+(c.d?';color:var(--ok);font-weight:700':'')+'"><b>'+c.n+'</b> '+c.t+'</div>'}).join(''):'<p class="hint">Mulai live untuk membuka obrolan penonton</p>'}
+  if(feedD){feedD=0;$('feed').innerHTML=FEED.map(function(f){return '<div class="row"><div><b>'+f.n+(f.s?' '+'★★★★★☆☆☆☆☆'.slice(5-f.s,10-f.s):'')+'</b><small>'+f.t+'</small></div></div>'}).join('')}
+  st($('s-lv'),live?'👀 '+viewers+' penonton · pengunjung +'+Math.round(Math.min(.15,viewers/1000)*(S.prem.studio?2:1)*100)+'%':'Siaran langsung menarik pengunjung baru (butuh internet, maks 5 menit)');st($('b-lv'),live?'Stop':'Mulai live');$('b-lv').disabled=!live&&!navigator.onLine;$('scn').style.background='linear-gradient(180deg,'+ph[2]+',rgba(245,184,46,.04))';$('tut').style.display=S.tut||S.taps>=5?'none':''}
+ if(cur===1){
+  $('ban2').style.display=(S.noAds||NATIVE)?'none':'';DECOR.forEach(function(d,i){var b=$('b-x'+i);st(b,S.dec[i]?'Dimiliki':'Rp '+fmt(d.c));b.disabled=!!S.dec[i]||S.rp<d.c});
+  CUPS.forEach(function(c,i){if(!i)return;var b=$('b-c'+i);st(b,S.cup>=i?'Dimiliki':'Rp '+fmt(c.c));b.disabled=S.cup>=i||S.cup!==i-1||S.rp<c.c});
+  UPS.forEach(function(u){var n=an(u),c=cN(u,n),b=$('b-'+u.k);st($('t-'+u.k),u.n+' (Lv '+S.lvl[u.k]+')');st(b,'Rp '+fmt(c)+(n>1?' ×'+n:''));b.disabled=S.rp<c})}
+ if(cur===2||cur===4){
+  DM.forEach(function(m,i){var p=Math.min(S.dm.p[i],m.g),c=S.dm.c[i],b=$('b-m'+i);st($('s-m'+i),c?'Sudah diambil':fmt(p)+' / '+m.g);$('gm'+i).style.width=(p/m.g*100)+'%';st(b,c?'Diambil':'Ambil');b.disabled=c||p<m.g});
+  if(cur===4)updDraw();
+  QS.forEach(function(q){var v=Math.min(q.v(),q.g),d=S.qd[q.id],b=$('b-q'+q.id),big=q.g>=1000;st($('t-q'+q.id),(d?'✅ ':'🏆 ')+q.n);st($('s-q'+q.id),q.d+(d?' · selesai':' · '+(big?fmt(v):Math.round(v*10)/10)+' / '+(big?fmt(q.g):q.g)));$('gq'+q.id).style.width=(d?100:v/q.g*100)+'%';st(b,d?'Diambil':'Ambil');b.disabled=d||v<q.g});
+  st($('s-hs'),S.hist.length?S.hist.map(function(x){return fmt(x)}).join(' → ')+' · hari ini '+fmt(S.td):'Belum ada riwayat, kembali besok!');
+  var ok=S.run>=req(),b=$('b-fr');st($('s-sp'),SP.map(function(s){return s.i+' '+s.n+' '+(S.sp[s.n]||0)+'× (1/'+s.p+')'}).join(' · '));st($('s-fr'),'Reset kafe, bonus permanen +25% (sekarang ×'+(1+.25*S.fr).toFixed(2)+'). Syarat: Rp '+fmt(req())+' dalam satu putaran ('+fmt(S.run)+')');
+  st(b,fc?'Yakin? Ketuk lagi':'Buka');b.disabled=!ok;
+  ACH.forEach(function(a){var v=Math.min(a.v(),a.g),d=S.ach[a.id];st($('t-a'+a.id),(d?'✅ ':'')+a.n);st($('s-a'+a.id),a.d+(d?'':' · '+fmt(v)+' / '+fmt(a.g)));$('g-'+a.id).style.width=(d?100:v/a.g*100)+'%'});
+  st($('s-st'),'Ketukan '+fmt(S.taps)+' · Total pendapatan Rp '+fmt(S.total)+' · Franchise '+S.fr+' · Omzet hari ini Rp '+fmt(S.td)+' · VIP '+S.vip+' · Kritis '+S.cr+' · Combo terbaik '+S.bc+' · Misi '+done()+'/'+ACH.length+' · Bonus global ×'+(gm()/(S.boostEnd>Date.now()?2:1)).toFixed(2))}
+ if(cur===3||cur===4){
+  var d=dayNo(),got=S.day===d,ns=got?S.streak:(S.day===d-1?S.streak+1:1),bd=$('b-daily');
+  st($('s-daily'),got?'Sudah diambil. Kembali besok! (beruntun '+S.streak+' hari)':'Hari ke-'+ns+' beruntun: Rp '+fmt((500+cps()*600)*Math.min(ns,7)));st(bd,got?'Diambil':'Ambil');bd.disabled=got;
+  st($('b-ad'),'Tonton');st($('b-noad'),S.noAds?'Aktif':'Rp 29.000');$('b-noad').disabled=S.noAds;st($('b-pack'),'Rp 15.000');
+  var off=!navigator.onLine,B={ad:'Tonton',ad2:'Tonton',ad3:'Tonton',ad4:'Tonton',rd:'Tukar'};
+  ['ad','ad2','ad3','ad4','daily','noad','pack','rd'].forEach(function(i){var b=$('b-'+i);if(off){st(b,'🔒 Online');b.disabled=true}else if(B[i]){st(b,B[i]);b.disabled=false}});
+  PREM.forEach(function(p){var b=$('b-p'+p.k);st(b,S.prem[p.k]?'Dimiliki':off?'🔒 Online':p.p);b.disabled=!!S.prem[p.k]||off});
+  st($('s-mgr'),S.mgr?'Nyala: membeli upgrade termurah otomatis':'Mati');st($('b-mgr'),S.mgr?'Matikan':'Nyalakan');
+  st($('s-eco'),S.eco?'Nyala':'Mati. Nyalakan untuk menghemat baterai');st($('b-eco'),S.eco?'Matikan':'Nyalakan');
+  st($('s-wl'),S.wl?'Nyala':'Mati');st($('b-wl'),S.wl?'Matikan':'Nyalakan');
+  var fs=S.spinDay!==dayNo(),wb=$('wbtn');st(wb,spinning?'Memutar...':!navigator.onLine?'🔒 Online':fs?'Putar gratis':S.spinX>0?'Putar (sisa '+S.spinX+')':'Tonton iklan untuk putar');wb.disabled=spinning||!navigator.onLine;
+  st($('wst'),fs?'Satu putaran gratis tersedia hari ini!':'Putaran gratis hari ini sudah dipakai. Dapatkan lagi lewat iklan atau quest.');
+  st($('s-th'),S.theme==='light'?'Terang':S.theme==='dark'?'Gelap':'Otomatis (ikut HP)');st($('b-th'),'Ganti');
+  st($('s-snd'),S.snd?'Nyala':'Mati');st($('b-snd'),S.snd?'Matikan':'Nyalakan');st($('s-vib'),S.vib?'Nyala':'Mati');st($('b-vib'),S.vib?'Matikan':'Nyalakan')}
+}
+function chk(){ACH.forEach(function(a){if(!S.ach[a.id]&&a.v()>=a.g){S.ach[a.id]=1;ka();toast('🏅 Misi selesai: '+a.n+' (+2% bonus)');vib([30,50,30])}})}
+function save(){if(window.wiping)return;S.seen=Date.now();try{localStorage.setItem('warung-kopi',JSON.stringify(S))}catch(e){}}
+// Pendapatan saat offline: 50% dari laju per detik, maksimal 8 jam
+if(S.seen){var dt=Math.min(Date.now()-S.seen,S.prem.offl?864e5:288e5)/1000,og=cps()*dt*(S.prem.offl?1:.5);if(og>=1){add(og);setTimeout(function(){toast('Selamat datang kembali! Warung untung Rp '+fmt(og)+' saat kamu pergi')},600)}}
+setInterval(function(){add(cps()/10);chk();draw()},100);
+setInterval(save,3000);
+document.addEventListener('visibilitychange',function(){if(document.hidden)save()});
+window.addEventListener('pagehide',save);
+draw();adsInit();
+</script>
+</body>
+</html>
